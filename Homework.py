@@ -127,6 +127,14 @@ def comparison(ind_1, ind_2):
         return 'Ошибка, возможно вы пытаетесь сравнить студента и лектора'
 
 
+reviewer_1 = Reviewer('Иван', 'Охлобыстин')
+reviewer_2 = Reviewer('Сергей', 'Иванов')
+lecturer_1 = Lecturer('Пётр', 'Севастьянов')
+lecturer_2 = Lecturer('Валентин', 'Петров')
+student_1 = Student('Василиса', 'Верёвкина', 'Ж')
+student_2 = Student('Олег', 'Алексеев', 'М')
+
+
 # Проверка 1
 
 lecturer = Lecturer('Иван', 'Иванов')
