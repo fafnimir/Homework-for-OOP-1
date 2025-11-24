@@ -12,7 +12,6 @@ def average_grade(data):
 
 
 class Student:
-    
     def __init__(self, name, surname, gender):
         self.name = name
         self.surname = surname
@@ -47,7 +46,6 @@ class Student:
 
 
 class Mentor:
-    
     def __init__(self, name, surname):
         self.name = name
         self.surname = surname
@@ -157,6 +155,53 @@ student_1.rate_lecture(lecturer_2, 'GIT', 10)
 student_2.rate_lecture(lecturer_1, 'GIT', 9)
 student_2.rate_lecture(lecturer_2, 'Python', 10)
 
+
+def students_average_grade_for_course(students_list, course):
+    """
+    Функция для подсчёта среднего балла за ДЗ по определённому курсу
+    среди списка студентов
+    """
+    total_sum = 0
+    total_count = 0
+    for student in students_list:
+        if course in student.grades:
+            grades = student.grades[course]
+            total_sum += sum(grades)
+            total_count += len(grades)
+    if total_count == 0:
+        return "Нет оценок"
+    
+    return (
+        f"У студентов на курсе {course} средняя оценка за домашие задания: "
+        f"{round(total_sum / total_count, 2)}"
+        )
+
+
+def lecturers_average_grade_for_course(lecturers_list, course):
+    """
+    Функция для подсчёта среднего балла за лекции по определённому курсу
+    среди списка лекторов
+    """
+    total_sum = 0
+    total_count = 0
+
+    for lecturer in lecturers_list:
+        if course in lecturer.grades:
+            grades = lecturer.grades[course]
+            total_sum += sum(grades)
+            total_count += len(grades)
+    
+    if total_count == 0:
+        return "Нет оценок"
+    
+    return (
+        f"У лекторов на курсе {course} средняя оценка за лекции: "
+        f"{round(total_sum / total_count, 2)}"
+        )
+
+
+# Проверки
+
 print(comparison(student_1, student_2))
 print('-----')
 print(comparison(lecturer_1, lecturer_2))
@@ -177,8 +222,17 @@ print('-----')
 print(lecturer_2)
 print('-----')
 
+students_list = [student_1, student_2]
+lecturers_list = [lecturer_1, lecturer_2]
 
-# Проверка 1
+print(students_average_grade_for_course(students_list, 'GIT'))
+print('-----')
+print(students_average_grade_for_course(students_list, 'Python'))
+print('-----')
+print(lecturers_average_grade_for_course(lecturers_list, 'Python'))
+print('-----')
+print(lecturers_average_grade_for_course(lecturers_list, 'GIT'))
+print('-----')
 
 lecturer = Lecturer('Иван', 'Иванов')
 reviewer = Reviewer('Пётр', 'Петров')
@@ -187,9 +241,7 @@ print(isinstance(lecturer, Mentor)) # True
 print(isinstance(reviewer, Mentor)) # True
 print(lecturer.courses_attached)    # []
 print(reviewer.courses_attached)    # []
-
-
-# проверка 2
+print('-----')
 
 lecturer = Lecturer('Иван', 'Иванов')
 reviewer = Reviewer('Пётр', 'Петров')
@@ -204,4 +256,4 @@ print(student.rate_lecture(lecturer, 'Java', 8))     # Ошибка
 print(student.rate_lecture(lecturer, 'С++', 8))      # Ошибка
 print(student.rate_lecture(reviewer, 'Python', 6))   # Ошибка
  
-print(lecturer.grades)  # {'Python': [7]}  
+print(lecturer.grades)  # {'Python': [7]}
