@@ -1,5 +1,5 @@
 def average_grade(data):
-    """Функция для подсчёта среднего"""
+    """Функция для подсчёта среднего балла"""
     sum_ = 0
     len_ = 0
     for value in data.grades.values():
@@ -28,8 +28,10 @@ class Student:
             if grade > 0 and grade <= 10:
                 if course in lecturer.grades:
                     lecturer.grades[course] += [grade]
+                    lecturer.average_grade = average_grade(lecturer)
                 else:
                     lecturer.grades[course] = [grade]
+                    lecturer.average_grade = average_grade(lecturer)
             else:
                 return 'Ошибка'
         else:
@@ -56,6 +58,7 @@ class Lecturer(Mentor):
     def __init__(self, name, surname):
         super().__init__(name, surname)
         self.grades = {}
+        self.average_grade = average_grade(self)
 
     def __str__(self):
         return (
@@ -74,8 +77,10 @@ class Reviewer(Mentor):
             if grade > 0 and grade <= 10:
                 if course in student.grades:
                     student.grades[course] += [grade]
+                    student.average_grade = average_grade(student)
                 else:
                     student.grades[course] = [grade]
+                    student.average_grade = average_grade(student)
             else:
                 return 'Ошибка'
         else:
@@ -90,37 +95,37 @@ def comparison(ind_1, ind_2):
     if ind_1.average_grade > ind_2.average_grade and\
     isinstance(ind_1, Lecturer) and isinstance(ind_2, Lecturer):
         return (
-            f"У лектора {ind_1.name} {ind_1.surname}"
+            f"У лектора {ind_1.name} {ind_1.surname} "
             f"средний балл выше чем у лектора {ind_2.name} {ind_2.surname}"
             )
     elif ind_1.average_grade > ind_2.average_grade and\
     isinstance(ind_1, Student) and isinstance(ind_2, Student):
         return (
-            f"У студента {ind_1.name} {ind_1.surname}"
+            f"У студента {ind_1.name} {ind_1.surname} "
             f"средний балл выше чем у студента {ind_2.name} {ind_2.surname}"
             )
     elif ind_1.average_grade < ind_2.average_grade and\
     isinstance(ind_1, Lecturer) and isinstance(ind_2, Lecturer):
         return (
-            f"У лектора {ind_2.name} {ind_2.surname}"
+            f"У лектора {ind_2.name} {ind_2.surname} "
             f"средний балл выше чем у лектора {ind_1.name} {ind_1.surname}"
             )
     elif ind_1.average_grade < ind_2.average_grade and\
     isinstance(ind_1, Student) and isinstance(ind_2, Student):
         return (
-            f"У студента {ind_2.name} {ind_2.surname}"
+            f"У студента {ind_2.name} {ind_2.surname} "
             f"средний балл выше чем у студента {ind_1.name} {ind_1.surname}"
             )
     elif ind_1.average_grade == ind_2.average_grade and\
     isinstance(ind_1, Lecturer) and isinstance(ind_2, Lecturer):
         return (
-            f"У лектора {ind_1.name} {ind_1.surname}"
+            f"У лектора {ind_1.name} {ind_1.surname} "
             f"средний балл такой же, как у лектора {ind_2.name} {ind_2.surname}"
             )
     elif ind_1.average_grade == ind_2.average_grade and\
     isinstance(ind_1, Student) and isinstance(ind_2, Student):
         return (
-            f"У студента {ind_1.name} {ind_1.surname}"
+            f"У студента {ind_1.name} {ind_1.surname} "
             f"средний балл такой же, как у студента {ind_2.name} {ind_2.surname}"
             )
     else:
@@ -133,6 +138,44 @@ lecturer_1 = Lecturer('Пётр', 'Севастьянов')
 lecturer_2 = Lecturer('Валентин', 'Петров')
 student_1 = Student('Василиса', 'Верёвкина', 'Ж')
 student_2 = Student('Олег', 'Алексеев', 'М')
+
+reviewer_1.courses_attached += ['Python', 'GIT']
+reviewer_2.courses_attached += ['Python', 'C++']
+lecturer_1.courses_attached += ['Python', 'GIT']
+lecturer_2.courses_attached += ['Python', 'GIT']
+student_1.courses_in_progress += ['Python', 'GIT']
+student_1.finished_courses += ['C++']
+student_2.courses_in_progress += ['Python', 'GIT', 'C++']
+
+reviewer_1.rate_hw(student_1, 'Python', 7)
+reviewer_1.rate_hw(student_2, 'GIT', 8)
+reviewer_2.rate_hw(student_1, 'Python', 6)
+reviewer_2.rate_hw(student_2, 'GIT', 10)
+
+student_1.rate_lecture(lecturer_1, 'Python', 8)
+student_1.rate_lecture(lecturer_2, 'GIT', 10)
+student_2.rate_lecture(lecturer_1, 'GIT', 9)
+student_2.rate_lecture(lecturer_2, 'Python', 10)
+
+print(comparison(student_1, student_2))
+print('-----')
+print(comparison(lecturer_1, lecturer_2))
+print('-----')
+print(comparison(student_1, lecturer_2))
+print('-----')
+
+print(reviewer_1)
+print('-----')
+print(reviewer_2)
+print('-----')
+print(student_1)
+print('-----')
+print(student_2)
+print('-----')
+print(lecturer_1)
+print('-----')
+print(lecturer_2)
+print('-----')
 
 
 # Проверка 1
