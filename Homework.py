@@ -88,48 +88,6 @@ class Reviewer(Mentor):
         return f"Имя: {self.name}\nФамилия: {self.surname}"
 
 
-def comparison(ind_1, ind_2):
-    """Функция для сравнения среднего балла для двух студентов или двух лекторов"""
-    if ind_1.average_grade > ind_2.average_grade and\
-    isinstance(ind_1, Lecturer) and isinstance(ind_2, Lecturer):
-        return (
-            f"У лектора {ind_1.name} {ind_1.surname} "
-            f"средний балл выше чем у лектора {ind_2.name} {ind_2.surname}"
-            )
-    elif ind_1.average_grade > ind_2.average_grade and\
-    isinstance(ind_1, Student) and isinstance(ind_2, Student):
-        return (
-            f"У студента {ind_1.name} {ind_1.surname} "
-            f"средний балл выше чем у студента {ind_2.name} {ind_2.surname}"
-            )
-    elif ind_1.average_grade < ind_2.average_grade and\
-    isinstance(ind_1, Lecturer) and isinstance(ind_2, Lecturer):
-        return (
-            f"У лектора {ind_2.name} {ind_2.surname} "
-            f"средний балл выше чем у лектора {ind_1.name} {ind_1.surname}"
-            )
-    elif ind_1.average_grade < ind_2.average_grade and\
-    isinstance(ind_1, Student) and isinstance(ind_2, Student):
-        return (
-            f"У студента {ind_2.name} {ind_2.surname} "
-            f"средний балл выше чем у студента {ind_1.name} {ind_1.surname}"
-            )
-    elif ind_1.average_grade == ind_2.average_grade and\
-    isinstance(ind_1, Lecturer) and isinstance(ind_2, Lecturer):
-        return (
-            f"У лектора {ind_1.name} {ind_1.surname} "
-            f"средний балл такой же, как у лектора {ind_2.name} {ind_2.surname}"
-            )
-    elif ind_1.average_grade == ind_2.average_grade and\
-    isinstance(ind_1, Student) and isinstance(ind_2, Student):
-        return (
-            f"У студента {ind_1.name} {ind_1.surname} "
-            f"средний балл такой же, как у студента {ind_2.name} {ind_2.surname}"
-            )
-    else:
-        return 'Ошибка, возможно вы пытаетесь сравнить студента и лектора'
-
-
 reviewer_1 = Reviewer('Иван', 'Охлобыстин')
 reviewer_2 = Reviewer('Сергей', 'Иванов')
 lecturer_1 = Lecturer('Пётр', 'Севастьянов')
@@ -154,6 +112,15 @@ student_1.rate_lecture(lecturer_1, 'Python', 8)
 student_1.rate_lecture(lecturer_2, 'GIT', 10)
 student_2.rate_lecture(lecturer_1, 'GIT', 9)
 student_2.rate_lecture(lecturer_2, 'Python', 10)
+
+
+lecturer_1.average_grade > lecturer_2.average_grade
+lecturer_1.average_grade < lecturer_2.average_grade
+lecturer_1.average_grade == lecturer_2.average_grade
+
+student_1.average_grade > student_1.average_grade
+student_1.average_grade < student_2.average_grade
+student_1.average_grade == student_2.average_grade
 
 
 def students_average_grade_for_course(students_list, course):
@@ -201,13 +168,6 @@ def lecturers_average_grade_for_course(lecturers_list, course):
 
 
 # Проверки
-
-print(comparison(student_1, student_2))
-print('-----')
-print(comparison(lecturer_1, lecturer_2))
-print('-----')
-print(comparison(student_1, lecturer_2))
-print('-----')
 
 print(reviewer_1)
 print('-----')
