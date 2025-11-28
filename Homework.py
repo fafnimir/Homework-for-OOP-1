@@ -36,6 +36,24 @@ class Student:
         else:
             return 'Ошибка'
 
+    def __lt__(self, other):
+        if isinstance(other, Student):
+            return self.average_grade < other.average_grade
+        else:
+            return 'Ошибка'
+
+    def __gt__(self, other):
+        if isinstance(other, Student):
+            return self.average_grade > other.average_grade
+        else:
+            return 'Ошибка'
+
+    def __eq__(self, other):
+        if isinstance(other, Student):
+            return self.average_grade == other.average_grade
+        else:
+            return 'Ошибка'
+
     def __str__(self):
         return (
             f"Имя: {self.name}\nФамилия: {self.surname}\n"
@@ -57,6 +75,24 @@ class Lecturer(Mentor):
         super().__init__(name, surname)
         self.grades = {}
         self.average_grade = average_grade(self)
+
+    def __lt__(self, other):
+        if isinstance(other, Lecturer):
+            return self.average_grade < other.average_grade
+        else:
+            return 'Ошибка'
+
+    def __gt__(self, other):
+        if isinstance(other, Lecturer):
+            return self.average_grade > other.average_grade
+        else:
+            return 'Ошибка'
+
+    def __eq__(self, other):
+        if isinstance(other, Lecturer):
+            return self.average_grade == other.average_grade
+        else:
+            return 'Ошибка'
 
     def __str__(self):
         return (
@@ -112,15 +148,6 @@ student_1.rate_lecture(lecturer_1, 'Python', 8)
 student_1.rate_lecture(lecturer_2, 'GIT', 10)
 student_2.rate_lecture(lecturer_1, 'GIT', 9)
 student_2.rate_lecture(lecturer_2, 'Python', 10)
-
-
-lecturer_1.average_grade > lecturer_2.average_grade
-lecturer_1.average_grade < lecturer_2.average_grade
-lecturer_1.average_grade == lecturer_2.average_grade
-
-student_1.average_grade > student_1.average_grade
-student_1.average_grade < student_2.average_grade
-student_1.average_grade == student_2.average_grade
 
 
 def students_average_grade_for_course(students_list, course):
@@ -181,6 +208,14 @@ print(lecturer_1)
 print('-----')
 print(lecturer_2)
 print('-----')
+
+print(lecturer_1 > lecturer_2)
+print(lecturer_1 < lecturer_2)
+print(lecturer_1 == lecturer_2)
+print('-----')
+print(student_1 > student_1)
+print(student_1 < student_2)
+print(student_1 == student_2)
 
 students_list = [student_1, student_2]
 lecturers_list = [lecturer_1, lecturer_2]
